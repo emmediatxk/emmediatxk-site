@@ -39,6 +39,7 @@ body.sm::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none
 .sm-meta{display:flex;flex-wrap:wrap;gap:10px;margin:1.3rem 0 1.6rem}
 .sm-meta span{font-family:var(--tech);font-style:italic;font-weight:700;font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase;padding:.5rem .95rem;border-radius:12px;background:linear-gradient(180deg,#1d2638,#0e1524);border:1px solid rgba(255,255,255,.16);box-shadow:0 12px 20px -14px #000,0 1px 0 rgba(255,255,255,.12) inset;color:#fff}
 .sm-meta span b{color:var(--crimson2)}
+.sm-meta span.dt b{color:#fff}
 .sm-hosts{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:1.8rem;font-family:var(--tech);font-style:italic;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8f9bb3;font-size:.95rem}
 .sm-hosts img.em{width:54px;height:54px;border-radius:14px;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 10px 24px -8px rgba(217,30,46,.7)}
 .sm-hosts .x{color:var(--crimson2);font-size:1.4rem}
@@ -162,9 +163,58 @@ body.sm::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none
 @media(max-width:900px){.sm-hero-grid,.sm-show,.reg,.cohost{grid-template-columns:1fr}.sm-grid3{grid-template-columns:1fr}.sm-scene{min-height:0;padding:10px 0 30px}.sum{position:static}.sm-booths{transform:none}}
 @media(max-width:700px){.sm-form .tierrow{grid-template-columns:1fr}.tiers{grid-template-columns:1fr}.slot{grid-template-columns:1fr;gap:4px}.sm-form .row2{grid-template-columns:1fr}.sm footer .foot{grid-template-columns:1fr 1fr}.sm .btn{white-space:normal}}
 @media(prefers-reduced-motion:reduce){.sm-pass{animation:none}}
+/* just-us headliners + preview banner + camco leaders */
+.pv-bar{position:fixed;top:0;left:0;right:0;z-index:120;height:38px;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 12px;background:linear-gradient(90deg,#7A0A14,#D91E2E 50%,#7A0A14);border-bottom:1px solid rgba(255,255,255,.22);box-shadow:0 8px 22px -10px rgba(217,30,46,.8);font-family:var(--tech);font-style:italic;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;font-size:.9rem;white-space:nowrap;overflow:hidden}
+.pv-bar .pv-dot{width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 10px #fff;animation:pvpulse 1.8s ease-in-out infinite;flex:none}
+@keyframes pvpulse{0%,100%{opacity:1}50%{opacity:.35}}
+.pv-bar b{font-family:var(--disp);font-weight:900;letter-spacing:.14em}
+.pv-bar .pv-sep{opacity:.7}
+.sm .nav{top:38px}
+.sm .panel{top:calc(38px + var(--nav-h,72px))}
+@media(max-width:560px){.pv-bar{font-size:.74rem;letter-spacing:.08em;gap:7px}}
+.sm-hosts{display:block}
+.hl-label{display:block;font-family:var(--tech);font-style:italic;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#8f9bb3;font-size:.82rem;margin-bottom:.6rem}
+.hl-main{display:flex;align-items:center;gap:clamp(12px,2vw,22px);flex-wrap:wrap}
+.hl-brand{display:grid;justify-items:center;gap:8px;text-align:center}
+.hl-brand img.em{width:96px;height:96px;border-radius:24px;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 18px 36px -12px rgba(217,30,46,.75)}
+.hl-brand img.ju{width:150px;height:auto;filter:drop-shadow(0 10px 20px rgba(0,0,0,.7)) drop-shadow(0 0 14px rgba(217,30,46,.3))}
+.hl-brand figcaption,.hl-partner figcaption{font-family:var(--disp);font-style:italic;font-weight:900;text-transform:uppercase;letter-spacing:.04em;color:#eef2fa;font-size:.95rem;line-height:1.1}
+.hl-main .x{color:var(--crimson2);font-family:var(--disp);font-style:italic;font-weight:900;font-size:2rem;line-height:1;margin-bottom:1.4rem}
+.hl-partners{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:1.1rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.1)}
+.hl-partners .hl-label{margin:0}
+.hl-partner{display:flex;align-items:center;gap:10px;flex:none}
+.hl-prow{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.hl-partner img.cm{height:56px;width:auto;filter:drop-shadow(0 4px 10px rgba(217,30,46,.4))}
+.hl-partner img.sg{height:36px;width:auto;filter:drop-shadow(0 4px 10px rgba(217,30,46,.4))}
+.hl-partner figcaption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hl-partner{position:relative}
+.hl-partners .x{color:var(--crimson2);font-size:1.2rem}
+.sm-pass .logos img.ju{width:62%;height:auto;filter:drop-shadow(0 8px 16px rgba(0,0,0,.7))}
+.sm-pass .logos .hl-row{display:flex;align-items:center;justify-content:center;gap:14px;width:100%}
+.sm-pass .logos .hl-row img.em{width:104px;height:104px}
+.sm-pass .logos .hl-row img.ju{width:52%}
+.sm-pass .logos .pt-row{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;padding-top:10px;border-top:1px solid rgba(255,255,255,.12)}
+.sm-pass .logos .pt-row img.cm{width:34%}
+.sm-pass .logos .pt-row img.sg{width:40%}
+.sm-pass .logos .pt-lbl{font-family:var(--tech);font-style:italic;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#8f9bb3;font-size:.72rem}
+.cohost .logos img.ju{width:min(210px,56vw);height:auto;filter:drop-shadow(0 8px 16px rgba(0,0,0,.7))}
+.cohost .logos .hl-row,.cohost .logos .pt-row{display:flex;align-items:center;justify-content:center;gap:14px}
+.cohost .logos .pt-row{padding-top:12px;border-top:1px solid rgba(255,255,255,.12);width:100%}
+.cohost .logos .pt-row img.cm{width:min(120px,30vw)}
+.cohost .logos .pt-row img.sg{width:min(150px,36vw)}
+.cohost .logos .lbl{font-family:var(--tech);font-style:italic;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#8f9bb3;font-size:.76rem}
+.bros-grid.leaders{margin-top:clamp(20px,3.5vw,44px)}
+.bros-grid.leaders .bro:nth-child(1){transform:rotateY(5deg)}.bros-grid.leaders .bro:nth-child(2){transform:rotateY(-5deg)}
+.bro .ph.sq img{object-position:center 20%}
+.bro .ju-logo{display:block;width:150px;height:auto;margin:.2rem 0 .9rem;filter:drop-shadow(0 8px 16px rgba(0,0,0,.7))}
+.bro a.press{display:inline-flex;align-items:center;gap:6px;margin-top:.4rem;font-family:var(--tech);font-style:italic;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.86rem;color:#fff;text-decoration:none;padding:.45rem .8rem;border-radius:10px;border:1px solid rgba(255,70,88,.55);background:linear-gradient(180deg,#1d2638,#0e1524)}
+.bro a.press:hover{border-color:#fff}
+@media(max-width:900px){.bros-grid.leaders .bro:nth-child(1),.bros-grid.leaders .bro:nth-child(2){transform:none}}
+@media(prefers-reduced-motion:reduce){.pv-bar .pv-dot{animation:none}}
 </style>
 </head>
 <body class="sm">
+<div class="pv-bar" role="note" aria-label="Preview notice"><span class="pv-dot" aria-hidden="true"></span><b>Live Preview</b><span class="pv-sep">&mdash;</span><span>Event &amp; Speaker Lineup in Progress</span></div>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav solid" id="nav">
@@ -184,7 +234,7 @@ body.sm::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none
     <div>
       <span class="eyebrow">Local businesses. One room. Shared ideas.</span>
       <h1 class="chrome">Collaboration Over Competition<span class="sub">Texarkana One-Day Business &amp; Marketing Summit</span></h1>
-      <div class="sm-meta"><span><b>8:30 AM</b> &ndash; <b>2:00 PM</b></span><span>Texarkana, TX/AR</span><span>Venue TBA</span></div>
+      <div class="sm-meta"><span><b>8:30 AM</b> &ndash; <b>2:00 PM</b></span><span>Texarkana, TX/AR</span><span>Target Date: <b>First Week of February 2027</b> (Exact Date TBA)</span><span>Venue TBA</span></div>
       <p class="lead">Texarkana-area businesses coming together to share ideas, swap what&rsquo;s working and help each other win &mdash; because we grow faster side by side than alone. Real Google and Facebook playbooks, a seated catered lunch and a floor full of local business booths. No three-day guru fluff. No driving to Dallas.</p>
       <div class="theme">Local owners helping local owners &mdash; collaboration over competition</div>
       <div class="cta-row" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:1.6rem">
@@ -192,12 +242,20 @@ body.sm::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none
         <a class="btn btn-ghost" href="#showcase">Book a business booth</a>
       </div>
       <div class="sm-hosts" aria-label="Hosts">
-        <span>Hosted by</span>
-        <img class="em" src="/assets/img/em-logo-180.png" width="54" height="54" alt="EM Media Co. logo">
-        <span class="x">&times;</span>
-        <img class="sg" src="/summit/soundz-good-logo.png" width="818" height="145" alt="Soundz Good Audio &amp; Video logo">
-        <span class="x">&times;</span>
-        <img class="cm" src="/summit/camco-elevator-logo.png" width="1657" height="927" alt="Camco Elevator, Inc. logo">
+        <span class="hl-label">Headlined by</span>
+        <div class="hl-main">
+          <figure class="hl-brand" style="margin:0"><img class="em" src="/assets/img/em-logo-180.png" width="96" height="96" alt="EM Media Co. logo"><figcaption>EM Media Co.</figcaption></figure>
+          <span class="x">&times;</span>
+          <figure class="hl-brand" style="margin:0"><img class="ju" src="/summit/justus-dumping-logo.png" width="640" height="422" alt="Just-Us Dumping Services logo"><figcaption>Just-Us Dumping Services</figcaption></figure>
+        </div>
+        <div class="hl-partners">
+          <span class="hl-label">Co-hosts &amp; partners</span>
+          <div class="hl-prow">
+          <figure class="hl-partner" style="margin:0"><img class="cm" src="/summit/camco-elevator-logo.png" width="1657" height="927" alt="Camco Elevator, Inc. logo"><figcaption>Camco Elevator</figcaption></figure>
+          <span class="x">&times;</span>
+          <figure class="hl-partner" style="margin:0"><img class="sg" src="/summit/soundz-good-logo.png" width="818" height="145" alt="Soundz Good Audio &amp; Video logo"><figcaption>Soundz Good Audio &amp; Video</figcaption></figure>
+          </div>
+        </div>
       </div>
       <p class="sm-venue-note">Venue: Texarkana, TX/AR &mdash; location to be announced. We&rsquo;re looking at the Four States Fairgrounds area for plenty of room for booths. Nothing is booked yet.</p>
     </div>
@@ -205,7 +263,7 @@ body.sm::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none
       <div class="sm-pass tilt-pass" aria-hidden="true">
         <div class="back"></div>
         <div class="face">
-          <div class="logos"><img class="em" src="/assets/img/em-logo-900.webp" width="900" height="900" alt=""><span class="plus">+</span><img class="sg" src="/summit/soundz-good-logo.png" width="818" height="145" alt=""><span class="plus">+</span><img class="cm" src="/summit/camco-elevator-logo.png" width="1657" height="927" alt=""></div>
+          <div class="logos"><div class="hl-row"><img class="em" src="/assets/img/em-logo-900.webp" width="900" height="900" alt=""><span class="plus">&times;</span><img class="ju" src="/summit/justus-dumping-logo.png" width="640" height="422" alt=""></div><span class="pt-lbl">Co-hosts &amp; partners</span><div class="pt-row"><img class="cm" src="/summit/camco-elevator-logo.png" width="1657" height="927" alt=""><span class="plus">&times;</span><img class="sg" src="/summit/soundz-good-logo.png" width="818" height="145" alt=""></div></div>
           <div class="adm"><b class="chrome">Summit Pass</b><span>8:30 AM &ndash; 2:00 PM &middot; Texarkana</span></div>
         </div>
       </div>
@@ -278,11 +336,11 @@ body.sm::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none
 <section id="cohost">
   <div class="wrap">
     <div class="sm-card cohost rv">
-      <div class="logos"><img class="em" src="/assets/img/em-logo-900.webp" width="900" height="900" alt="EM Media Co. logo"><span class="plus">+</span><img class="sg" src="/summit/soundz-good-logo.png" width="818" height="145" alt="Soundz Good Audio &amp; Video logo"><span class="plus">+</span><img class="cm" src="/summit/camco-elevator-logo.png" width="1657" height="927" alt="Camco Elevator, Inc. logo"></div>
+      <div class="logos"><span class="lbl">Headlined by</span><div class="hl-row"><img class="em" src="/assets/img/em-logo-900.webp" width="900" height="900" alt="EM Media Co. logo"><span class="plus">&times;</span><img class="ju" src="/summit/justus-dumping-logo.png" width="640" height="422" alt="Just-Us Dumping Services logo"></div><span class="lbl">Co-hosts &amp; partners</span><div class="pt-row"><img class="cm" src="/summit/camco-elevator-logo.png" width="1657" height="927" alt="Camco Elevator, Inc. logo"><span class="plus">&times;</span><img class="sg" src="/summit/soundz-good-logo.png" width="818" height="145" alt="Soundz Good Audio &amp; Video logo"></div></div>
       <div>
         <span class="eyebrow">Co-host spotlight</span>
         <h2 class="chrome">Family businesses, one stage</h2>
-        <p class="lead">EM Media Co., Soundz Good Audio &amp; Video and Camco Elevator &mdash; family-run Texarkana-area businesses &mdash; bringing local owners together to share ideas, talk real business and marketing, and help each other build something that lasts.</p>
+        <p class="lead">EM Media Co. and Just-Us Dumping Services, with co-hosts Camco Elevator and Soundz Good Audio &amp; Video &mdash; family-run Texarkana-area businesses &mdash; bringing local owners together to share ideas, talk real business and marketing, and help each other build something that lasts.</p>
       </div>
     </div>
   </div>
@@ -296,9 +354,12 @@ body.sm::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none
       <article class="bro rv">
         <div class="ph"><img src="/summit/collin-elaina.jpg" width="1040" height="832" loading="lazy" alt="Collin Carlile smiling with his daughter Elaina leaning on his shoulder"></div>
         <div class="tx">
-          <span class="role">Host &middot; EM Media Co.</span>
+          <span class="role">Host &middot; EM Media Co. &amp; Just-Us Dumping Services</span>
           <h3>Collin Carlile</h3>
+          <img class="ju-logo" src="/summit/justus-dumping-logo.png" width="640" height="422" loading="lazy" alt="Just-Us Dumping Services logo">
           <p>Collin builds and runs real local businesses right here in Texarkana &mdash; for his family. He&rsquo;ll share how he built them, what he got wrong and what he&rsquo;d do again.</p>
+          <p>In August 2024, Collin started <b>Just-Us Dumping Services</b> with one dump trailer. He grew it from that single trailer to over 35 dumpsters, serving homeowners, contractors and businesses across the Four States &mdash; a story TXK Today featured.</p>
+          <a class="press" href="https://txktoday.com/around-town/from-one-dump-trailer-to-a-regional-fleet-just-us-dumping-builds-a-texarkana-business-on-family-and-service/" target="_blank" rel="noopener">Read the TXK Today story &rarr;</a>
           <div class="tags"><span>Camco Elevator</span><span>Just-Us Dumping</span><span>EM Media Co.</span></div>
         </div>
       </article>
@@ -309,6 +370,26 @@ body.sm::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none
           <h3>Chad Carlile</h3>
           <p>Chad will tell how he got started in business and built Soundz Good Audio &amp; Video &mdash; bringing real-world entrepreneurship back home to Texarkana.</p>
           <div class="tags"><span>Soundz Good Audio &amp; Video</span><span>Texarkana</span></div>
+        </div>
+      </article>
+    </div>
+    <div class="bros-grid leaders">
+      <article class="bro rv">
+        <div class="ph sq"><img src="/summit/gary-carlile.png" width="320" height="320" loading="lazy" alt="Gary Carlile, President and CEO of Camco Elevator"></div>
+        <div class="tx">
+          <span class="role">Camco Elevator &middot; President &amp; CEO</span>
+          <h3>Gary Carlile</h3>
+          <p>Gary is President &amp; CEO of Camco Elevator, with 50 years in the elevator trade. He&rsquo;ll share what five decades of building a family business has taught him.</p>
+          <div class="tags"><span>President &amp; CEO</span><span>50 Years in the Elevator Trade</span></div>
+        </div>
+      </article>
+      <article class="bro rv" style="--d:.1s">
+        <div class="ph sq"><img src="/summit/nate-nichols.png" width="320" height="320" loading="lazy" alt="Nate Nichols, Operations Manager at Camco Elevator"></div>
+        <div class="tx">
+          <span class="role">Camco Elevator &middot; Operations Manager</span>
+          <h3>Nate Nichols</h3>
+          <p>Nate started at Camco in 2013 as an apprentice and today runs operations as Operations Manager. He&rsquo;ll share how he got where he is now and the advancement of technology along the way.</p>
+          <div class="tags"><span>Operations Manager</span><span>Started in 2013</span></div>
         </div>
       </article>
     </div>
