@@ -103,6 +103,29 @@ body.sm::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none
 .tier li::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--crimson2);margin-top:8px;flex:none;transform:rotate(45deg)}
 .tier .btn{margin-top:auto;width:100%}
 .sm-note{margin-top:22px;text-align:center;font-size:.92rem;color:#8f9bb3}
+
+/* camco + brothers */
+.sm-hosts img.cm{height:44px;width:auto;filter:drop-shadow(0 4px 10px rgba(217,30,46,.4))}
+.sm-pass .logos img.cm{width:56%;height:auto;filter:drop-shadow(0 6px 14px rgba(217,30,46,.45))}
+.cohost .logos img.cm{width:min(220px,60vw);height:auto;filter:drop-shadow(0 6px 14px rgba(217,30,46,.45))}
+.sm-hero .theme{display:inline-block;margin-top:1rem;padding:.55rem .95rem;border-radius:12px;border-left:3px solid var(--crimson2);background:linear-gradient(180deg,#141c2d,#0b101b);color:#e7ecf6;font-family:var(--tech);font-style:italic;font-weight:700;letter-spacing:.05em;text-transform:uppercase;font-size:1rem}
+.bros-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3.5vw,44px);perspective:1600px;max-width:1040px;margin-inline:auto}
+.bro{position:relative;border-radius:28px;padding:14px 14px 0;background:linear-gradient(160deg,rgba(30,40,62,.96),rgba(9,13,22,.98));border:1px solid rgba(255,70,88,.42);box-shadow:0 50px 70px -34px #000,0 0 70px -22px rgba(217,30,46,.55),0 1px 0 rgba(255,255,255,.16) inset;transform-style:preserve-3d;transition:transform .35s ease;overflow:hidden}
+.bro:nth-child(1){transform:rotateY(5deg) translateZ(0)}.bro:nth-child(2){transform:rotateY(-5deg)}
+.bro:hover{transform:rotateY(0) translateY(-6px)}
+.bro::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;z-index:2;background:linear-gradient(90deg,transparent,var(--crimson2) 20%,#fff 50%,var(--crimson2) 80%,transparent)}
+.bro .ph{position:relative;aspect-ratio:5/4;border-radius:18px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#2a3550,#0b101b 70%);box-shadow:0 0 0 1px rgba(255,255,255,.16),0 22px 34px -18px #000}
+.bro .ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+.bro .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 62%,rgba(6,8,13,.55));pointer-events:none}
+.bro .tx{padding:20px 12px 24px}
+.bro .role{font-family:var(--tech);font-style:italic;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.88rem;color:var(--crimson2)}
+.bro h3{font-size:clamp(1.5rem,2.6vw,2rem);margin:.25rem 0 .6rem;color:#fff;text-transform:uppercase}
+.bro p{color:#b9c4db;font-size:1.02rem;margin-bottom:.7rem}
+.bro .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:.8rem}
+.bro .tags span{font-family:var(--tech);font-style:italic;font-weight:700;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;padding:.3rem .65rem;border-radius:9px;background:#10182a;border:1px solid rgba(255,255,255,.16);color:#dfe6f5}
+.bros-foot{max-width:760px;margin:clamp(24px,3vw,40px) auto 0;text-align:center;font-family:var(--disp);font-style:italic;font-weight:800;font-size:clamp(1.1rem,2vw,1.4rem);color:#e7ecf6}
+.bros-foot b{color:var(--crimson2)}
+@media(max-width:900px){.bros-grid{grid-template-columns:1fr}.bro:nth-child(1),.bro:nth-child(2){transform:none}}
 /* cohost */
 .cohost{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,48px);align-items:center;padding:clamp(24px,4vw,40px)}
 .cohost .logos{display:grid;gap:16px;justify-items:center;padding:24px 28px;border-radius:22px;background:linear-gradient(160deg,#131a2a,#080b13);border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 50px -28px #000,0 1px 0 rgba(255,255,255,.1) inset}
@@ -147,11 +170,11 @@ body.sm::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none
 <header class="nav solid" id="nav">
   <div class="wrap nav-in">
     <a class="brand" href="/" aria-label="EM Media Co. home"><img src="/assets/img/em-logo-180.png" width="42" height="42" alt="EM Media Co. logo"><span>EM Media Co.<small>Texarkana</small></span></a>
-    <nav class="links" aria-label="Main"><a href="/">Home</a><a href="/#services">Services</a><a href="#why">The Room</a><a href="#schedule">Schedule</a><a href="#showcase">Showcase</a><a href="#tickets">Tickets</a></nav>
+    <nav class="links" aria-label="Main"><a href="/">Home</a><a href="/#services">Services</a><a href="#why">The Room</a><a href="#brothers">Two Brothers</a><a href="#schedule">Schedule</a><a href="#showcase">Showcase</a><a href="#tickets">Tickets</a></nav>
     <a class="btn btn-red" href="#register">Reserve your seat</a>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
-  <nav class="panel wrap" id="panel" aria-label="Mobile"><a href="/">Home</a><a href="/#services">Services</a><a href="#schedule">Schedule</a><a href="#showcase">Business showcase</a><a href="#tickets">Tickets</a><a href="#register">Reserve your seat</a><a href="tel:9032845515">Call 903-284-5515</a><a href="mailto:collin@emmediatxk.com">Email Collin</a></nav>
+  <nav class="panel wrap" id="panel" aria-label="Mobile"><a href="/">Home</a><a href="/#services">Services</a><a href="#brothers">Two Brothers</a><a href="#schedule">Schedule</a><a href="#showcase">Business showcase</a><a href="#tickets">Tickets</a><a href="#register">Reserve your seat</a><a href="tel:9032845515">Call 903-284-5515</a><a href="mailto:collin@emmediatxk.com">Email Collin</a></nav>
 </header>
 
 <main id="main">
@@ -159,10 +182,11 @@ body.sm::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none
 <section class="sm-hero" id="top">
   <div class="wrap sm-hero-grid">
     <div>
-      <span class="eyebrow">Hosted by EM Media Co.</span>
+      <span class="eyebrow">Local businesses. One room. Shared ideas.</span>
       <h1 class="chrome">Collaboration Over Competition<span class="sub">Texarkana One-Day Business &amp; Marketing Summit</span></h1>
       <div class="sm-meta"><span><b>8:30 AM</b> &ndash; <b>2:00 PM</b></span><span>Texarkana, TX/AR</span><span>Venue TBA</span></div>
-      <p class="lead">Real local founders. Real Google and Facebook playbooks. A seated catered lunch &mdash; and a floor full of local business booths. No three-day guru fluff. No driving to Dallas.</p>
+      <p class="lead">Texarkana-area businesses coming together to share ideas, swap what&rsquo;s working and help each other win &mdash; because we grow faster side by side than alone. Real Google and Facebook playbooks, a seated catered lunch and a floor full of local business booths. No three-day guru fluff. No driving to Dallas.</p>
+      <div class="theme">Local owners helping local owners &mdash; collaboration over competition</div>
       <div class="cta-row" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:1.6rem">
         <a class="btn btn-red" href="#register">Reserve your seat</a>
         <a class="btn btn-ghost" href="#showcase">Book a business booth</a>
@@ -172,6 +196,8 @@ body.sm::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none
         <img class="em" src="/assets/img/em-logo-180.png" width="54" height="54" alt="EM Media Co. logo">
         <span class="x">&times;</span>
         <img class="sg" src="/summit/soundz-good-logo.png" width="818" height="145" alt="Soundz Good Audio &amp; Video logo">
+        <span class="x">&times;</span>
+        <img class="cm" src="/summit/camco-elevator-logo.png" width="1657" height="927" alt="Camco Elevator, Inc. logo">
       </div>
       <p class="sm-venue-note">Venue: Texarkana, TX/AR &mdash; location to be announced. We&rsquo;re looking at the Four States Fairgrounds area for plenty of room for booths. Nothing is booked yet.</p>
     </div>
@@ -179,7 +205,7 @@ body.sm::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none
       <div class="sm-pass tilt-pass" aria-hidden="true">
         <div class="back"></div>
         <div class="face">
-          <div class="logos"><img class="em" src="/assets/img/em-logo-900.webp" width="900" height="900" alt=""><span class="plus">+</span><img class="sg" src="/summit/soundz-good-logo.png" width="818" height="145" alt=""></div>
+          <div class="logos"><img class="em" src="/assets/img/em-logo-900.webp" width="900" height="900" alt=""><span class="plus">+</span><img class="sg" src="/summit/soundz-good-logo.png" width="818" height="145" alt=""><span class="plus">+</span><img class="cm" src="/summit/camco-elevator-logo.png" width="1657" height="927" alt=""></div>
           <div class="adm"><b class="chrome">Summit Pass</b><span>8:30 AM &ndash; 2:00 PM &middot; Texarkana</span></div>
         </div>
       </div>
@@ -252,13 +278,41 @@ body.sm::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none
 <section id="cohost">
   <div class="wrap">
     <div class="sm-card cohost rv">
-      <div class="logos"><img class="em" src="/assets/img/em-logo-900.webp" width="900" height="900" alt="EM Media Co. logo"><span class="plus">+</span><img class="sg" src="/summit/soundz-good-logo.png" width="818" height="145" alt="Soundz Good Audio &amp; Video logo"></div>
+      <div class="logos"><img class="em" src="/assets/img/em-logo-900.webp" width="900" height="900" alt="EM Media Co. logo"><span class="plus">+</span><img class="sg" src="/summit/soundz-good-logo.png" width="818" height="145" alt="Soundz Good Audio &amp; Video logo"><span class="plus">+</span><img class="cm" src="/summit/camco-elevator-logo.png" width="1657" height="927" alt="Camco Elevator, Inc. logo"></div>
       <div>
         <span class="eyebrow">Co-host spotlight</span>
         <h2 class="chrome">Family businesses, one stage</h2>
-        <p class="lead">EM Media Co. and Soundz Good Audio &amp; Video &mdash; two family-run Texarkana-area businesses &mdash; bringing local owners together to talk real business, marketing and what it takes to build something that lasts.</p>
+        <p class="lead">EM Media Co., Soundz Good Audio &amp; Video and Camco Elevator &mdash; family-run Texarkana-area businesses &mdash; bringing local owners together to share ideas, talk real business and marketing, and help each other build something that lasts.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- TWO BROTHERS -->
+<section id="brothers">
+  <div class="wrap">
+    <div class="sm-head center rv"><span class="eyebrow">The hosts</span><h2 class="chrome">Two Brothers. With Ideas.</h2><p class="lead">We grew up here. We built our businesses here. Now we want to put local owners in one room to share ideas, trade what works and lift each other up.</p></div>
+    <div class="bros-grid">
+      <article class="bro rv">
+        <div class="ph"><img src="/summit/collin-elaina.jpg" width="1040" height="832" loading="lazy" alt="Collin Carlile smiling with his daughter Elaina leaning on his shoulder"></div>
+        <div class="tx">
+          <span class="role">Host &middot; EM Media Co.</span>
+          <h3>Collin Carlile</h3>
+          <p>Collin builds and runs real local businesses right here in Texarkana &mdash; for his family. He&rsquo;ll share how he built them, what he got wrong and what he&rsquo;d do again.</p>
+          <div class="tags"><span>Camco Elevator</span><span>Just-Us Dumping</span><span>EM Media Co.</span></div>
+        </div>
+      </article>
+      <article class="bro rv" style="--d:.1s">
+        <div class="ph"><img src="/summit/chad-carlile.webp" width="780" height="951" loading="lazy" alt="Chad Carlile, owner of Soundz Good Audio &amp; Video"></div>
+        <div class="tx">
+          <span class="role">Co-host &middot; Soundz Good Audio &amp; Video</span>
+          <h3>Chad Carlile</h3>
+          <p>Chad will tell how he got started in business and built Soundz Good Audio &amp; Video &mdash; bringing real-world entrepreneurship back home to Texarkana.</p>
+          <div class="tags"><span>Soundz Good Audio &amp; Video</span><span>Texarkana</span></div>
+        </div>
+      </article>
+    </div>
+    <p class="bros-foot rv">Two brothers. Different businesses. One idea: <b>local businesses do better together.</b></p>
   </div>
 </section>
 
@@ -279,7 +333,7 @@ body.sm::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none
 <!-- REGISTER -->
 <section id="register">
   <div class="wrap">
-    <div class="sm-head center rv"><span class="eyebrow">Registration &amp; checkout</span><h2 class="chrome">Reserve your seat</h2><p class="lead">Fill this out and you&rsquo;re on the list. Seats and booths are limited.</p></div>
+    <div class="sm-head center rv"><span class="eyebrow">Registration &amp; checkout</span><h2 class="chrome">Reserve your seat</h2><p class="lead">Fill this out, then click Register &amp; Pay &mdash; you&rsquo;ll go straight to secure Stripe checkout via EM Media Co. Seats and booths are limited.</p></div>
     <div class="reg">
       <div class="sm-card rv">
         <form class="sm-form" id="regForm" novalidate>
@@ -303,6 +357,7 @@ body.sm::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none
             <label>Seats / booths<input name="qty" id="qty" type="number" min="1" max="20" value="1" required></label>
           </div>
           <button class="btn btn-red" type="submit" id="submitBtn">Register &amp; Pay</button>
+          <p class="paynote" style="margin:.8rem 0 0;font-size:.9rem;color:#8f9bb3">Clicking <b>Register &amp; Pay</b> takes you straight to secure Stripe checkout via EM Media Co.</p>
           <div class="msg" id="msg" role="status" aria-live="polite"></div>
         </form>
       </div>
@@ -343,7 +398,12 @@ body.sm::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none
    ============================================================ */
 var SUMMIT_CONFIG = {
   STRIPE_CHECKOUT_URL: '',
-  STRIPE_LINKS: { early: '', vip: '', booth: '', sponsor: '' },
+  STRIPE_LINKS: {
+    early:   'https://link.fastpaydirect.com/payment-link/6b1c4b6bcedefd674988d9b8',
+    vip:     'https://link.fastpaydirect.com/payment-link/6b1c4ba36daeff118a80421b',
+    booth:   'https://link.fastpaydirect.com/payment-link/6b1c4baccedefd674988d9b9',
+    sponsor: 'https://link.fastpaydirect.com/payment-link/6b1c4bb4cedefd674988d9bb'
+  },
   HIGHLEVEL_WEBHOOK_URL: '',
   REGISTRATION_EMAIL: 'collin@emmediatxk.com',
   // Editable prices (placeholders until Collin confirms)
