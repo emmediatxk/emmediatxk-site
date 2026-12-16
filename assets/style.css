@@ -390,3 +390,8 @@ body.lp::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none
 @media(max-width:480px){.lp footer .foot{grid-template-columns:1fr}.lp .btn{white-space:normal;width:100%}}
 
 .lp-badge small a{white-space:nowrap}
+
+/* Dec 16 2026: homepage mobile sticky bar (Call Collin / Free Google Audit) - keep both labels on one line on small phones */
+@media(max-width:700px){.mbar-home{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:8px;padding-left:10px;padding-right:10px}body:has(.mbar-home){padding-bottom:calc(84px + env(safe-area-inset-bottom))}.mbar-home .btn{padding-left:8px;padding-right:8px;gap:.4rem;font-size:1rem;min-width:0}}
+@media(max-width:380px){.mbar-home .btn{font-size:.92rem;letter-spacing:.03em;padding-left:6px;padding-right:6px}.mbar-home .btn svg{width:16px;height:16px}}
+@media(max-width:340px){.mbar-home .btn svg{display:none}}
